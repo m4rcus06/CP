@@ -1,0 +1,46 @@
+# Compiled binaries & precompiled headers
+*.exe
+*.o
+*.obj
+*.out
+*.gch
+*.pch
+*.dSYM/
+
+# Extensionless binaries in main/ and Library/
+main/main
+main/main_brute
+main/brute
+main/gen
+main/test
+main/sol
+Library/main
+
+# Ignore extensionless compiled binaries in oj/ and contests/ (keeps directories & files with extensions)
+oj/**
+!oj/**/
+!oj/**/*.*
+contests/**
+!contests/**/
+!contests/**/*.*
+
+# Temporary I/O files (keep USACO .in/.out sample files)
+in
+out
+ans
+out_brute
+*.inp
+*.ans
+!oj/usaco/**/*.in
+!oj/usaco/**/*.out
+
+# Editor, IDE, CPH, and OS junk
+*.swp
+*.swo
+*~
+.cph/
+.vscode/
+.DS_Store
+
+# Embedded third-party repo (KACTL)
+templates/kactl/

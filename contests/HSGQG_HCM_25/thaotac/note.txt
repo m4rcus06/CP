@@ -1,0 +1,30 @@
+
+Ta sử dụng tính chất x % y = x - y * (x / y)
+sau đó code trâu cho mỗi truy vấn sẽ có thể code như sau:
+for (int x = 1; x <= mx; ++x) 
+	for (int y = 1; y <= mx; ++y) 
+		ans += (x - y * (x / y)) * freq[x] * freq[y]
+		
+tương đương với việc: ans += x * freq[x] * freq[y] - y * coeff * freq[y]
+vậy ta chia tổng thành 2 phần: ans += x * freq[x] * freq[y] (với tất cả y thuộc tập giá trị trong đoạn [l, r]
+							 : ans -= y * (x / y) * freq[y] (với tất cả y thuộc tập giá trị trong đoạn [l, r]
+Để ý rằng tổng của phần đầu chính là: x * freq[x] * (r - l + 1)
+tổng của phần sau
+
+vậy ta tính trước coeff[x] là tổng y * (x / y) * freq[y]
+
+để tính được coeff[x], ta làm như sau:
+để ý rằng, với mỗi giá trị y: ta có tính chất sau:
+x / y sẽ bằng 0 nếu x nằm từ 0 cho đến y - 1
+x / y sẽ bằng 1 nếu x nằm từ y cho đến 2y - 1
+...
+x / y sẽ bằng k nếu x nằm từ ky cho đến (k+1)*y - 1
+
+vậy ta làm như sau:
+	for (int y = 1; y <= mx; ++y) 
+		for (int k = 1; k * y <= mx; ++k)
+			*trừ đoạn [k*y, (k+1)*y-1] đi 1 lượng là y * k * freq[y]*
+			
+lúc tính đáp án thì chỉ cần duyệt x rồi cộng vào kết quả 1 lượng là: x * freq[x] * (r - l + 1) - coeff[x];
+
+
