@@ -1,0 +1,6 @@
+CompileFlags:
+  Add:
+    - -I/home/marcus06/CP/templates/content
+    - -I/home/marcus06/CP/templates/content/data-structure
+    - -I/home/marcus06/CP/templates/content/math
+    - -DLOCAL

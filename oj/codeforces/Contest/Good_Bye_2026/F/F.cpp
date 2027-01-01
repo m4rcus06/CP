@@ -1,5 +1,19 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define siz(x) ((int)(x).size())
+
+#ifdef LOCAL
+#include </home/marcus06/CP/Library/debug.h>
+#else
+#define debug(...)
+#endif
+
+using i64 = long long;
+using u64 = unsigned long long;
+
 template <int MOD>
 struct mod_int {
+    using lli = long long;
     int val;
     mod_int(lli v = 0) {
         v %= MOD;
@@ -21,7 +35,7 @@ struct mod_int {
         val = (lli) val * o.val % MOD;
         return *this;
     }
-    mod_int Pow(long long n) const {
+    mod_int power(long long n) const {
         mod_int res = 1, a = *this;
         while (n > 0) {
             if (n & 1) res *= a;
@@ -31,13 +45,13 @@ struct mod_int {
         return res;
     }
     mod_int inverse() const {
-        assert(gcd(val, MOD) == 1);
         int a = val, b = MOD, x = 1, y = 0;
         while (b) {
             int q = a / b;
             a -= q * b; swap(a, b);
             x -= q * y; swap(x, y);
         }
+        assert(a == 1);
         return mod_int(x);
     }
     mod_int& operator /= (const mod_int& o) {
@@ -72,3 +86,37 @@ struct mod_int {
         return os << a.val;
     }
 };  
+
+const int MOD = 998244353;
+using mint = mod_int<MOD>;
+
+void solve() {
+    int n, k, m;
+    cin >> n >> k >> m;
+
+    
+    mint ans = 1;
+    for (int i = 1; i <= n; ++i) ans *= (m - i + 1);
+
+    vector <vector <mint>> dp(k + 1, vector <mint> (n + 1));
+    dp[n][n] = ans;
+    for (int i = n; i <= k; ++i) {
+        for (int j = n; j > 0; --j) {
+            if (i < k) dp[i + 1][j] += dp[i][j] * (m - j + 1);
+            dp[i][j - 1] += dp[i][j];
+        }
+    }
+    cout << dp[k][0] << '\n';
+}
+
+int main() {
+    cin.tie(0)->sync_with_stdio(0);
+
+    int tt = 1;
+    cin >> tt;
+    while (tt--) {
+        solve();
+    }
+
+    return 0;
+}

@@ -1,44 +1,75 @@
-//only for integers type
-using lli = int64_t;
- 
-template <const int m> 
-struct Mint {
-	int v; static_assert(m > 0);
-	Mint(lli value = 0): v(value % m) { if (v < 0) v += m; }
-	friend istream& operator >> (istream& inp, Mint& a) {
-		lli x; inp >> x;
-		a = x; return inp;
+template <int MOD>
+struct mod_int {
+	using lli = long long;
+	int val;
+	mod_int(lli v = 0) {
+		v %= MOD;
+		if (v < 0) v += MOD;
+		val = (int) v;
+	};
+
+	mod_int& operator += (const mod_int& o) {
+		val += o.val;
+		if (val >= MOD) val -= MOD;
+		return *this;
 	}
-	friend ostream& operator << (ostream& out, const Mint& a) { out << a.v; return out; }
-	
-	Mint operator + () const { return *this; }
-	Mint operator - () const { return Mint() - *this; }
-	
-	Mint& operator++() { ++v; if (v == m) v = 0; return *this; }
-	Mint& operator--() { if (v == 0) v = m; --v; return *this; }
-	Mint operator++(int) { Mint ans = *this; ++*this; return ans; }
-	Mint operator--(int) { Mint ans = *this; --*this; return ans; }
-	
-	Mint& operator += (const Mint& other) { v += other.v; if (v >= m) v -= m; return *this; }
-	Mint& operator -= (const Mint& other) { v -= other.v; if (v < 0) v += m; return *this; }
-	Mint& operator *= (const Mint& other) { v = int64_t(v) * other.v % m; if (v < 0) v += m; return *this; }
-	Mint inv() const {
-		lli a = 1, b = 0;
-		for (lli x = v, y = m; x != 0;)
-			swap(a, b -= y / x * a), swap(x, y -= y / x * x);
-		if (b < 0) b += m;
-		return b;
+	mod_int& operator -= (const mod_int& o) {
+		val -= o.val;
+		if (val < 0) val += MOD;
+		return *this;
 	}
-	Mint& operator /= (const Mint& other) { return *this *= other.inv(); }
-	
-	friend Mint operator + (const Mint& a, const Mint& b) { return Mint(a) += b; }
-	friend Mint operator - (const Mint& a, const Mint& b) { return Mint(a) -= b; }
-	friend Mint operator * (const Mint& a, const Mint& b) { return Mint(a) *= b; }
-	friend Mint operator / (const Mint& a, const Mint& b) { return Mint(a) /= b; }
-	
-	friend bool operator == (const Mint& a, const Mint& b) { return a.v == b.v; }
-	friend bool operator != (const Mint& a, const Mint& b) { return a.v != b.v; }
-};
- 
-const int mod = (int) 1e9 + 7;
-using mint = Mint <mod>;
+	mod_int& operator *= (const mod_int& o) {
+		val = (lli) val * o.val % MOD;
+		return *this;
+	}
+	mod_int power(long long n) const {
+		mod_int res = 1, a = *this;
+		while (n > 0) {
+			if (n & 1) res *= a;
+			a *= a;
+			n >>= 1;
+		}
+		return res;
+	}
+	mod_int inverse() const {
+		int a = val, b = MOD, x = 1, y = 0;
+		while (b) {
+			int q = a / b;
+			a -= q * b; swap(a, b);
+			x -= q * y; swap(x, y);
+		}
+		assert(a == 1);
+		return mod_int(x);
+	}
+	mod_int& operator /= (const mod_int& o) {
+		return *this *= o.inverse();
+	}
+	mod_int operator -() const {return mod_int(0) - val; }
+
+	mod_int& operator ++() { return *this += 1; }
+	mod_int operator ++(int) {mod_int temp = *this; ++*this; return temp; }
+	mod_int& operator --() { return *this -= 1; }
+	mod_int operator --(int) {mod_int temp = *this; --*this; return temp; }
+
+	friend mod_int operator + (mod_int a, const mod_int& b) { return a += b; }
+	friend mod_int operator - (mod_int a, const mod_int& b) { return a -= b; }
+	friend mod_int operator * (mod_int a, const mod_int& b) { return a *= b; }
+	friend mod_int operator / (mod_int a, const mod_int& b) { return a /= b; }
+
+	bool operator == (const mod_int& o) const { return val == o.val; }
+	bool operator != (const mod_int& o) const { return val != o.val; }
+	bool operator < (const mod_int& o) const { return val < o.val; }
+	bool operator > (const mod_int& o) const { return val > o.val; }
+	bool operator <= (const mod_int& o) const { return val <= o.val; }
+	bool operator >= (const mod_int& o) const { return val >= o.val; }
+
+	friend istream& operator >> (istream& is, mod_int& a) {
+		lli v; is >> v;
+		a = mod_int(v);
+		return is;
+	}
+
+	friend ostream& operator << (ostream& os, const mod_int& a) {
+		return os << a.val;
+	}
+};  

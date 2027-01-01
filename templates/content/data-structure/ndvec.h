@@ -8,7 +8,7 @@ struct Vec : public vector<Vec<Tp, D - 1>> {
     template <class... Args>
     Vec(int n = 0, Args... args) : vector<Vec<Tp, D - 1>>(n, Vec<Tp, D - 1>(args...)) {}
 };
- 
+
 template <class Tp>
 struct Vec<Tp, 1> : public vector<Tp> {
     Vec(int n = 0, Tp val = Tp()) : vector<Tp>(n, val) {}

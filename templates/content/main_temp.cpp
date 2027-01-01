@@ -3,7 +3,7 @@ using namespace std;
 #define siz(x) ((int)(x).size())
 
 #ifdef LOCAL
-#include </home/marcus06/CP/Library/debug.h>
+#include "debug.h"
 #else
 #define debug(...)
 #endif
