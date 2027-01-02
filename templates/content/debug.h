@@ -1,5 +1,7 @@
 #pragma once
+#ifndef USE_PCH
 #include <bits/stdc++.h>
+#endif
 
 namespace __dbg {
 
